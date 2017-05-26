@@ -10,5 +10,9 @@ The trend uncertainty is dependent on 𝜎^2/Ne. 𝜎 is the variance of 𝑋, N
 
 𝜏 = 1 + 2Σ𝑤(j)*𝜌(j), 𝑤(j)= (1-j/N)(1-2j/N-2j^2/N^2 -1/N^2)                                                 (2)
 
-𝜌 is the autocorrelation function (ACF) which can be obtained by fitting the time series data using autoregressive and moving average models (ARMA). The choice of optimized model parameters (e.g. the auto regression order) is made based on the consideration for both the In-Sample fitting accuracy and the Out-of-Sample Forecasting accuracy.
+𝜌 is the autocorrelation function (ACF) which can be obtained by fitting the time series data using autoregressive and moving average models (ARMA). The choice of optimized model parameters (e.g. the auto regression order) is made based on the consideration for both the In-Sample fitting accuracy and the Out-of-Sample Forecasting accuracy. Analytical solutions defined by Eq. (2) can be very complicated for higher order AR(p) models. A simple approximation can be used to estimate 𝜏
+
+𝜏 = Var(𝜺)/𝝈^2/(1-Σ𝝓(𝒊))^2                                                                                   (3)
+
+where 𝜺 is the fitting residual obtained by using the optimized model parameters. 𝝓 is the model parameter of a AR(p) model. The yule-walker equations (https://en.wikipedia.org/wiki/Autoregressive_model#Yule.E2.80.93Walker_equations) can be used to derive the model parameters 𝜙. 
  
