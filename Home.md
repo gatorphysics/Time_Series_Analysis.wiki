@@ -4,7 +4,7 @@ The topic of this wiki is the application of time series analysis in climate res
 
 Given a linear trend derived from  a climate data time series, it is important to define the associated trend uncertainty. For a climate signal in time series
 𝑌 = 𝛼 + 𝑚𝑡 + 𝑋
-The trend uncertainty is dependent on $𝜎^2/Ne. 𝜎 is the variance of 𝑋, Ne is the equivalent sample size. Alternatively, The trend uncertainty can be evaluated as $𝜎^2𝜏. 𝜏 is defined as the auto correlation time.
+The trend uncertainty is dependent on $𝜎^2$/Ne. 𝜎 is the variance of 𝑋, Ne is the equivalent sample size. Alternatively, The trend uncertainty can be evaluated as $𝜎^2𝜏. 𝜏 is defined as the auto correlation time.
 
 \delta
 
