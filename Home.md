@@ -10,9 +10,24 @@ The trend uncertainty is dependent on 𝜎^2/Ne. 𝜎 is the variance of 𝑋, N
 
 𝜏 = 1 + 2Σ𝑤(j)*𝜌(j), 𝑤(j)= (1-j/N)(1-2j/N-2j^2/N^2 -1/N^2)                                                 (2)
 
-𝜌 is the autocorrelation function (ACF) which can be obtained by fitting the time series data using autoregressive and moving average models (ARMA). The choice of optimized model parameters (e.g. the auto regression order) is made based on the consideration for both the In-Sample fitting accuracy and the Out-of-Sample Forecasting accuracy. Analytical solutions defined by Eq. (2) can be very complicated for higher order AR(p) models. A simple approximation can be used to estimate 𝜏
+N is the length of the data set, and 𝜌 is the autocorrelation function (ACF) which can be obtained by fitting the time series data using autoregressive and moving average models (ARMA). The choice of optimized model parameters is made based on the consideration for both the In-Sample fitting accuracy and the Out-of-Sample Forecasting accuracy. If we try to fit the time series data 𝑋(t) using a AR(p) model, 
 
-𝜏 = Var(𝜺)/𝝈^2/(1-Σ𝝓(𝒊))^2                                                                                   (3)
+𝑋(t) = 𝜇 + Σ 𝜙(i)𝑋(t-i) + 𝜺
 
-where 𝜺 is the fitting residual obtained by using the optimized model parameters. 𝝓 is the model parameter of a AR(p) model. The yule-walker equations (https://en.wikipedia.org/wiki/Autoregressive_model#Yule.E2.80.93Walker_equations) can be used to derive the model parameters 𝜙. 
+the yule-walker equations (https://en.wikipedia.org/wiki/Autoregressive_model#Yule.E2.80.93Walker_equations) can be used to derive the model parameter 𝜙.  If we need to use more complicated ARMA(p,q) model to characterize the ARMA model, 
+
+𝑋(t) = 𝜇 + Σ 𝜙(i)𝑋(t-i) + Σ 𝜃(i)Z(t-i) + 𝜺                                                                 (3)
+
+where Z(t-i) is the back-shifted random noise of 𝜺 and 𝜃 is the model parameter associated with the moving average process, we can use python, matlab or other language based statistical tools. No matter if a pure AR model or an ARMA model is used,  Akaike information criterion(AIC) can be used as the model selection criterion to find the optimized p (autoregression) and/or q (moving average) order.
+
+𝐴𝐼𝐶(p,q) = 𝑁𝑙𝑜𝑔(𝜺/N) + 2(𝑝 + q + 1) N/(N-p-q-2)                                                             (4)
  
+The model with lowest AIC value maximizes the likelihood function of the model. 
+
+After the model parameter 𝜙 is determined, we can solve for auto correlation function 𝜌 and use analytical solutions defined by Eq. (2) to get 𝜏. However, the solution can be used very complicated for higher order ARMA models. A simple approximation can be used to estimate 𝜏 when we assume a AR(p) model,
+
+𝜏 = Var(𝜺)/𝝈^2/(1-Σ𝝓(𝒊))^2                                                                                   (5)
+
+where 𝜺 is the fitting residual obtained by using the optimized model parameters. 𝝓 is the model parameter of the AR(p) model. For more complicated ARMA(p,q) models,
+
+𝜏 = Var(𝜺)/𝝈^2/(1-Σ𝝓(𝒊))^2*[Σ𝜃(i)^2+ 2Σ𝑤(j)Σ𝜃(i)𝜃(i-j)]                                                       (6)
